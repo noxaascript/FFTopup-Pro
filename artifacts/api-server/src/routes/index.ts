@@ -1,8 +1,42 @@
 import { Router, type IRouter } from "express";
-import healthRouter from "./health";
+import healthRouter from "./health.js";
+import authRouter from "./auth.js";
+import usersRouter from "./users.js";
+import productsRouter from "./products.js";
+import categoriesRouter from "./categories.js";
+import vouchersRouter from "./vouchers.js";
+import checkoutRouter from "./checkout.js";
+import paymentsRouter from "./payments.js";
+import transactionsRouter from "./transactions.js";
+import invoicesRouter from "./invoices.js";
+import bannersRouter from "./banners.js";
+import newsRouter from "./news.js";
+import notificationsRouter from "./notifications.js";
+import leaderboardRouter from "./leaderboard.js";
+import dashboardRouter from "./dashboard.js";
+import settingsRouter from "./settings.js";
+import reviewsRouter from "./reviews.js";
+import promosRouter from "./promos.js";
 
 const router: IRouter = Router();
 
 router.use(healthRouter);
+router.use(authRouter);
+router.use(usersRouter);
+router.use(productsRouter);
+router.use(categoriesRouter);
+router.use(vouchersRouter);
+router.use(checkoutRouter);
+router.use(paymentsRouter);
+router.use(transactionsRouter);
+router.use(invoicesRouter);
+router.use(bannersRouter);
+router.use(newsRouter);
+router.use(notificationsRouter);
+router.use(leaderboardRouter);
+router.use(dashboardRouter);
+router.use(settingsRouter);
+router.use(reviewsRouter);
+router.use(promosRouter);
 
 export default router;

@@ -1,5 +1,6 @@
-import app from "./app";
-import { logger } from "./lib/logger";
+import app from "./app.js";
+import { logger } from "./lib/logger.js";
+import { runSeed } from "./db/seed.js";
 
 const rawPort = process.env["PORT"];
 
@@ -14,6 +15,13 @@ const port = Number(rawPort);
 if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
+
+// Run seed (only writes if files don't exist)
+runSeed().then(() => {
+  logger.info("Database seed complete");
+}).catch((err: unknown) => {
+  logger.error({ err }, "Seed error");
+});
 
 app.listen(port, (err) => {
   if (err) {
