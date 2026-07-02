@@ -40,7 +40,7 @@ router.get("/invoices", authenticate, requireAdmin, (req: Request, res: Response
   if (status) invoices = invoices.filter((i) => i.status === status);
   invoices.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
-  res.json({ success: true, data: paginate(invoices, page, limit) });
+  res.json(paginate(invoices, page, limit));
 });
 
 router.get("/invoices/:id", authenticate, (req: Request, res: Response) => {

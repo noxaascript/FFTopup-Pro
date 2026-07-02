@@ -5,9 +5,9 @@ import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 const COLORS = ['#f97316', '#3b82f6', '#10b981', '#ef4444', '#8b5cf6'];
 
 export default function AdminAnalytics() {
-  const { data: revData } = useGetRevenueAnalytics({ params: { period: 'monthly' } });
-  const { data: userData } = useGetUserAnalytics({ params: { period: 'monthly' } });
-  const { data: txData } = useGetTransactionAnalytics({ params: { period: 'monthly' } });
+  const { data: revData } = useGetRevenueAnalytics({ period: '30d' });
+  const { data: userData } = useGetUserAnalytics({ period: '30d' });
+  const { data: txData } = useGetTransactionAnalytics({ period: '30d' });
   const { data: pmData } = useGetPaymentMethodAnalytics();
 
   return (

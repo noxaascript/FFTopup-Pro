@@ -9,7 +9,7 @@ import { format } from "date-fns";
 export default function AdminTransactions() {
   const [status, setStatus] = useState<string>("all");
   const { data: stats } = useGetTransactionStats();
-  const { data: txRes } = useListTransactions({ params: { status: status !== "all" ? status : undefined, limit: 50 } });
+  const { data: txRes } = useListTransactions({ status: status !== "all" ? (status as "pending" | "processing" | "completed" | "failed" | "cancelled") : undefined, limit: 50 });
 
   return (
     <div className="space-y-6">
@@ -78,7 +78,7 @@ export default function AdminTransactions() {
                 <TableCell className="text-xs text-white/70">{tx.userId.substring(0, 8)}</TableCell>
                 <TableCell>{tx.productName}</TableCell>
                 <TableCell className="text-xs">{tx.uid} ({tx.server})</TableCell>
-                <TableCell>${tx.totalAmount.toFixed(2)}</TableCell>
+                <TableCell>${(tx.total ?? tx.amount).toFixed(2)}</TableCell>
                 <TableCell>
                   <Badge variant="outline" className={`capitalize ${tx.status === 'completed' ? 'text-green-400 border-green-500/30 bg-green-500/10' : tx.status === 'pending' ? 'text-yellow-400 border-yellow-500/30 bg-yellow-500/10' : 'text-red-400 border-red-500/30 bg-red-500/10'}`}>
                     {tx.status}

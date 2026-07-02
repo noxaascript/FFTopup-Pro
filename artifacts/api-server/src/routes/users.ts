@@ -44,7 +44,7 @@ router.get("/users", authenticate, requireAdmin, (req: Request, res: Response) =
     users = users.filter((u) => u.status === status);
   }
 
-  res.json({ success: true, data: paginate(users, page, limit) });
+  res.json(paginate(users, page, limit));
 });
 
 // Admin: get user by ID

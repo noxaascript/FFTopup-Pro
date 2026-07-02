@@ -40,7 +40,7 @@ router.get("/transactions/my/history", authenticate, (req: Request, res: Respons
   if (status) txs = txs.filter((t) => t.status === status);
   txs.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
-  res.json({ success: true, data: paginate(txs, page, limit) });
+  res.json(paginate(txs, page, limit));
 });
 
 router.get("/transactions/stats/summary", authenticate, requireAdmin, (_req: Request, res: Response) => {
@@ -78,7 +78,7 @@ router.get("/transactions", authenticate, requireAdmin, (req: Request, res: Resp
   if (userId) txs = txs.filter((t) => t.userId === userId);
   txs.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
-  res.json({ success: true, data: paginate(txs, page, limit) });
+  res.json(paginate(txs, page, limit));
 });
 
 router.get("/transactions/:id", authenticate, (req: Request, res: Response) => {

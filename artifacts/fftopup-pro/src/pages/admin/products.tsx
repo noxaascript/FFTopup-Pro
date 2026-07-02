@@ -13,7 +13,7 @@ import { Plus, Edit2, Trash2 } from "lucide-react";
 
 export default function AdminProducts() {
   const { toast } = useToast();
-  const { data: productsRes, refetch } = useListProducts({ params: { limit: 100 } });
+  const { data: productsRes, refetch } = useListProducts({ limit: 100 });
   const { data: categories } = useListCategories();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);

@@ -29,7 +29,7 @@ router.get("/vouchers", authenticate, requireAdmin, (req: Request, res: Response
   let vouchers = readDb<Voucher>("vouchers.json");
   if (status) vouchers = vouchers.filter((v) => v.status === status);
 
-  res.json({ success: true, data: paginate(vouchers, page, limit) });
+  res.json(paginate(vouchers, page, limit));
 });
 
 router.post("/vouchers", authenticate, requireAdmin, (req: Request, res: Response) => {

@@ -6,7 +6,7 @@ import { format } from "date-fns";
 import { Newspaper } from "lucide-react";
 
 export default function NewsList() {
-  const { data: newsRes, isLoading } = useListNews({ params: { limit: 20 } });
+  const { data: newsRes, isLoading } = useListNews({ limit: 20 });
   const news = newsRes?.data || [];
 
   return (

@@ -22,7 +22,7 @@ router.get("/categories", (_req: Request, res: Response) => {
   const categories = readDb<Category>("categories.json").sort(
     (a, b) => a.sortOrder - b.sortOrder
   );
-  res.json({ success: true, data: categories });
+  res.json(categories);
 });
 
 router.post("/categories", authenticate, requireAdmin, (req: Request, res: Response) => {

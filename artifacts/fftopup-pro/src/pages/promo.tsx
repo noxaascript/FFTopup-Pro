@@ -7,8 +7,7 @@ import { format } from "date-fns";
 import { Gift, Clock } from "lucide-react";
 
 export default function Promo() {
-  const { data: promosRes, isLoading } = useListPromos({ query: { enabled: true } });
-  const promos = promosRes?.data || [];
+  const { data: promos = [], isLoading } = useListPromos();
 
   return (
     <div className="container mx-auto px-4 py-12 max-w-6xl">
@@ -24,7 +23,7 @@ export default function Promo() {
         <div className="text-center py-12 text-muted-foreground">Loading promos...</div>
       ) : promos.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {promos.map(promo => (
+          {promos.map((promo: (typeof promos)[0]) => (
             <Card key={promo.id} className="bg-card border-border hover:border-orange-500/50 transition-colors h-full flex flex-col group overflow-hidden">
               <div className="h-48 w-full bg-gradient-to-br from-orange-500/20 to-red-600/20 relative">
                 {promo.imageUrl && (
@@ -38,10 +37,10 @@ export default function Promo() {
                 <h2 className="text-xl font-bold text-white mb-2">{promo.title}</h2>
                 <p className="text-muted-foreground text-sm flex-1 mb-4">{promo.description}</p>
                 
-                {promo.endDate && (
+                {promo.endsAt && (
                   <div className="flex items-center gap-2 text-sm text-orange-400 bg-orange-500/10 p-2 rounded mb-4">
                     <Clock className="w-4 h-4" />
-                    Ends: {format(new Date(promo.endDate), 'MMM dd, yyyy')}
+                    Ends: {format(new Date(promo.endsAt), 'MMM dd, yyyy')}
                   </div>
                 )}
                 

@@ -13,11 +13,9 @@ import { Plus, Edit2, Trash2, Image as ImageIcon } from "lucide-react";
 
 export default function AdminBanners() {
   const { toast } = useToast();
-  const { data: bannersRes, refetch } = useListBanners({ query: { enabled: true } });
+  const { data: banners = [], refetch } = useListBanners();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
-
-  const banners = bannersRes?.data || [];
 
   const createMutation = useCreateBanner();
   const updateMutation = useUpdateBanner();
@@ -120,7 +118,7 @@ export default function AdminBanners() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {banners.map((b) => (
+            {banners.map((b: (typeof banners)[0]) => (
               <TableRow key={b.id} className="border-white/10 hover:bg-white/5">
                 <TableCell>
                   {b.imageUrl ? (

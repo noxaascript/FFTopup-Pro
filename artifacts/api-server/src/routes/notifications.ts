@@ -42,7 +42,7 @@ router.get("/notifications", authenticate, (req: Request, res: Response) => {
   if (unread) notifications = notifications.filter((n) => !n.read);
   notifications.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
-  res.json({ success: true, data: paginate(notifications, page, limit) });
+  res.json(paginate(notifications, page, limit));
 });
 
 router.patch("/notifications/:id/read", authenticate, (req: Request, res: Response) => {

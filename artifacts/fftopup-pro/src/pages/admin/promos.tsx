@@ -14,11 +14,9 @@ import { format } from "date-fns";
 
 export default function AdminPromos() {
   const { toast } = useToast();
-  const { data: promosRes, refetch } = useListPromos({ query: { enabled: true } });
+  const { data: promos = [], refetch } = useListPromos();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
-
-  const promos = promosRes?.data || [];
   const createMutation = useCreatePromo();
   const updateMutation = useUpdatePromo();
   const deleteMutation = useDeletePromo();
@@ -131,14 +129,14 @@ export default function AdminPromos() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {promos.map((p) => (
+            {promos.map((p: (typeof promos)[0]) => (
               <TableRow key={p.id} className="border-white/10 hover:bg-white/5">
                 <TableCell className="font-medium">{p.title}</TableCell>
                 <TableCell>{p.discountValue}{p.discountType === 'percentage' ? '%' : '$'}</TableCell>
                 <TableCell>
                   <Badge variant="outline" className={p.status === 'active' ? 'text-green-400' : 'text-gray-400'}>{p.status}</Badge>
                 </TableCell>
-                <TableCell className="text-xs">{p.endDate ? format(new Date(p.endDate), 'MMM dd, yyyy') : '-'}</TableCell>
+                <TableCell className="text-xs">{p.endsAt ? format(new Date(p.endsAt), 'MMM dd, yyyy') : '-'}</TableCell>
                 <TableCell className="text-right space-x-2">
                   <Button variant="ghost" size="icon" onClick={() => handleEdit(p)}><Edit2 className="h-4 w-4" /></Button>
                   <Button variant="ghost" size="icon" onClick={() => handleDelete(p.id)} className="text-red-500"><Trash2 className="h-4 w-4" /></Button>

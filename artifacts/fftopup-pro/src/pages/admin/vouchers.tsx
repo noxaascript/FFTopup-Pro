@@ -14,7 +14,7 @@ import { format } from "date-fns";
 
 export default function AdminVouchers() {
   const { toast } = useToast();
-  const { data: vouchersRes, refetch } = useListVouchers({ params: { limit: 100 } });
+  const { data: vouchersRes, refetch } = useListVouchers({ limit: 100 });
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
 

@@ -15,7 +15,7 @@ import { format } from "date-fns";
 
 export default function AdminNews() {
   const { toast } = useToast();
-  const { data: newsRes, refetch } = useListNews({ params: { limit: 50 } });
+  const { data: newsRes, refetch } = useListNews({ limit: 50 });
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
 
@@ -138,7 +138,7 @@ export default function AdminNews() {
                 <TableCell>
                   <Badge variant="outline" className={n.status === 'published' ? 'text-green-400' : 'text-yellow-400'}>{n.status}</Badge>
                 </TableCell>
-                <TableCell>{n.viewsCount}</TableCell>
+                <TableCell>{n.views ?? 0}</TableCell>
                 <TableCell className="text-xs">{format(new Date(n.createdAt), 'MMM dd, yyyy')}</TableCell>
                 <TableCell className="text-right space-x-2">
                   <Button variant="ghost" size="icon" onClick={() => handleEdit(n)}><Edit2 className="h-4 w-4" /></Button>

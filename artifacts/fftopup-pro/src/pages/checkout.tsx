@@ -129,7 +129,7 @@ export default function Checkout() {
                     <RadioGroupItem value={m.id} id={m.id} className="text-orange-500" />
                     <Label htmlFor={m.id} className="flex-1 cursor-pointer font-medium flex flex-col">
                       <span>{m.name}</span>
-                      {m.description && <span className="text-xs text-muted-foreground font-normal">{m.description}</span>}
+                      {m.instructions && <span className="text-xs text-muted-foreground font-normal">{m.instructions}</span>}
                     </Label>
                     <div className="text-sm text-muted-foreground">
                       {(m.processingFeeValue ?? 0) > 0 ? `+${m.processingFeeValue}${m.processingFeeType === 'percentage' ? '%' : '$'} fee` : 'No fee'}

@@ -9,7 +9,7 @@ export default function Payment() {
   const [, setLocation] = useLocation();
 
   // Find the payment associated with this transaction
-  const { data: paymentsRes, isLoading } = useListPayments({ params: { transactionId: id } });
+  const { data: paymentsRes, isLoading } = useListPayments({ limit: 50 });
   
   if (isLoading) {
     return (
@@ -19,7 +19,7 @@ export default function Payment() {
     );
   }
 
-  const payment = paymentsRes?.data?.[0];
+  const payment = paymentsRes?.data.find((p) => p.transactionId === id);
 
   if (!payment) {
     return (
@@ -59,10 +59,10 @@ export default function Payment() {
               <span className="text-muted-foreground">Status</span>
               <span className="font-medium text-yellow-500 capitalize">{payment.status}</span>
             </div>
-            {payment.reference && (
+            {payment.referenceNumber && (
               <div className="flex justify-between py-2 border-b border-border">
                 <span className="text-muted-foreground">Reference</span>
-                <span className="font-medium text-white">{payment.reference}</span>
+                <span className="font-medium text-white">{payment.referenceNumber}</span>
               </div>
             )}
             <div className="flex justify-between py-2">
@@ -72,13 +72,6 @@ export default function Payment() {
               </span>
             </div>
           </div>
-          
-          {payment.instructions && (
-            <div className="bg-orange-500/10 border border-orange-500/20 rounded p-4 text-sm text-orange-200">
-              <h4 className="font-bold mb-1">Instructions:</h4>
-              <p>{payment.instructions}</p>
-            </div>
-          )}
         </CardContent>
         <CardFooter className="flex flex-col gap-3">
           <Button className="w-full bg-orange-500 hover:bg-orange-600 text-white" size="lg" onClick={handleSimulateConfirm}>

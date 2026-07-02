@@ -5,9 +5,9 @@ import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 
 export default function AdminDashboard() {
   const { data: stats } = useGetDashboardOverview();
-  const { data: revenueData } = useGetRevenueAnalytics({ params: { period: 'monthly' } });
-  const { data: transactions } = useGetRecentTransactions({ params: { limit: 5 } });
-  const { data: products } = useGetTopProducts({ params: { limit: 5 } });
+  const { data: revenueData } = useGetRevenueAnalytics({ period: '30d' });
+  const { data: transactions } = useGetRecentTransactions({ limit: 5 });
+  const { data: products } = useGetTopProducts({ limit: 5 });
 
   return (
     <div className="space-y-6">
@@ -91,7 +91,7 @@ export default function AdminDashboard() {
                     <div className="text-xs text-white/50">{tx.uid} • {new Date(tx.createdAt).toLocaleDateString()}</div>
                   </div>
                   <div className="text-right">
-                    <div className="font-bold">${tx.totalAmount.toFixed(2)}</div>
+                    <div className="font-bold">${(tx.total ?? tx.amount).toFixed(2)}</div>
                     <div className={`text-xs capitalize ${tx.status === 'completed' ? 'text-green-500' : tx.status === 'pending' ? 'text-yellow-500' : 'text-red-500'}`}>
                       {tx.status}
                     </div>

@@ -6,7 +6,7 @@ import { Bell, Info, CheckCircle, AlertTriangle } from "lucide-react";
 import { format } from "date-fns";
 
 export default function Notification() {
-  const { data: notifRes, isLoading } = useListNotifications({ params: { limit: 50 } });
+  const { data: notifRes, isLoading } = useListNotifications({ limit: 50 });
   const notifications = notifRes?.data || [];
 
   const getIcon = (type: string) => {

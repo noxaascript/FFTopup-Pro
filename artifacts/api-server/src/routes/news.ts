@@ -36,7 +36,7 @@ router.get("/news", (req: Request, res: Response) => {
     return dateB - dateA;
   });
 
-  res.json({ success: true, data: paginate(articles, page, limit) });
+  res.json(paginate(articles, page, limit));
 });
 
 router.post("/news", authenticate, requireAdmin, (req: Request, res: Response) => {

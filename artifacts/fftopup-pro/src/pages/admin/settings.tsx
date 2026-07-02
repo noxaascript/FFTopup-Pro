@@ -10,16 +10,15 @@ import { useEffect } from "react";
 
 export default function AdminSettings() {
   const { toast } = useToast();
-  const { data: settings } = useGetSettings({ query: { enabled: true } });
+  const { data: settings } = useGetSettings();
   const updateMutation = useUpdateSettings();
 
   const form = useForm({
     defaultValues: {
       siteName: "",
       siteDescription: "",
-      contactEmail: "",
+      supportEmail: "",
       maintenanceMode: false,
-      allowRegistration: true
     }
   });
 
@@ -27,10 +26,9 @@ export default function AdminSettings() {
     if (settings) {
       form.reset({
         siteName: settings.siteName,
-        siteDescription: settings.siteDescription,
-        contactEmail: settings.contactEmail,
+        siteDescription: settings.siteDescription ?? "",
+        supportEmail: settings.supportEmail ?? "",
         maintenanceMode: settings.maintenanceMode,
-        allowRegistration: settings.allowRegistration
       });
     }
   }, [settings, form]);
@@ -61,8 +59,8 @@ export default function AdminSettings() {
               <FormField control={form.control} name="siteDescription" render={({ field }) => (
                 <FormItem><FormLabel>Description</FormLabel><FormControl><Input {...field} /></FormControl></FormItem>
               )} />
-              <FormField control={form.control} name="contactEmail" render={({ field }) => (
-                <FormItem><FormLabel>Contact Email</FormLabel><FormControl><Input {...field} /></FormControl></FormItem>
+              <FormField control={form.control} name="supportEmail" render={({ field }) => (
+                <FormItem><FormLabel>Support Email</FormLabel><FormControl><Input {...field} /></FormControl></FormItem>
               )} />
               
               <div className="space-y-4 pt-4 border-t border-white/10">
@@ -71,15 +69,6 @@ export default function AdminSettings() {
                     <div className="space-y-0.5">
                       <FormLabel className="text-base">Maintenance Mode</FormLabel>
                       <FormDescription>Disable public access to the site</FormDescription>
-                    </div>
-                    <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} /></FormControl>
-                  </FormItem>
-                )} />
-                <FormField control={form.control} name="allowRegistration" render={({ field }) => (
-                  <FormItem className="flex flex-row items-center justify-between rounded-lg border border-white/10 p-4">
-                    <div className="space-y-0.5">
-                      <FormLabel className="text-base">Allow Registration</FormLabel>
-                      <FormDescription>Let new users sign up</FormDescription>
                     </div>
                     <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} /></FormControl>
                   </FormItem>

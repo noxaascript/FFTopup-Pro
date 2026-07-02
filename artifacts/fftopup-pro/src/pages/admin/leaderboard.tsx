@@ -3,8 +3,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function AdminLeaderboard() {
-  const { data: boardRes } = useGetLeaderboard({ params: { period: "alltime" } });
-  const leaderboard = boardRes?.data || [];
+  const { data: leaderboard = [] } = useGetLeaderboard({ period: "alltime" });
 
   return (
     <div className="space-y-6">
@@ -20,13 +19,13 @@ export default function AdminLeaderboard() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {leaderboard.map((entry, index) => (
+            {leaderboard.map((entry: (typeof leaderboard)[0], index: number) => (
               <TableRow key={entry.userId} className="border-white/10 hover:bg-white/5">
                 <TableCell className="font-bold text-orange-500">#{index + 1}</TableCell>
                 <TableCell>
                   <div className="flex items-center gap-3">
                     <Avatar className="w-8 h-8">
-                      <AvatarImage src={entry.userAvatar || ""} />
+                      <AvatarImage src={entry.avatar || ""} />
                       <AvatarFallback className="bg-white/10">{entry.username?.charAt(0)}</AvatarFallback>
                     </Avatar>
                     <span className="font-medium">{entry.username}</span>

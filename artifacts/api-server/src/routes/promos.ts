@@ -32,7 +32,7 @@ router.get("/promos", (_req: Request, res: Response) => {
       return true;
     })
     .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-  res.json({ success: true, data: promos });
+  res.json(promos);
 });
 
 router.post("/promos", authenticate, requireAdmin, (req: Request, res: Response) => {

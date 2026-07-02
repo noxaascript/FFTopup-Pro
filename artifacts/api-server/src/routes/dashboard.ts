@@ -84,7 +84,7 @@ router.get("/dashboard/recent-transactions", authenticate, requireAdmin, (req: R
   const txs = readDb<Transaction>("transactions.json")
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
     .slice(0, limit);
-  res.json({ success: true, data: txs });
+  res.json(txs);
 });
 
 router.get("/dashboard/top-products", authenticate, requireAdmin, (req: Request, res: Response) => {
@@ -92,7 +92,7 @@ router.get("/dashboard/top-products", authenticate, requireAdmin, (req: Request,
   const products = readDb<Product>("products.json")
     .sort((a, b) => b.totalSales - a.totalSales)
     .slice(0, limit);
-  res.json({ success: true, data: products });
+  res.json(products);
 });
 
 router.get("/dashboard/analytics/revenue", authenticate, requireAdmin, (req: Request, res: Response) => {

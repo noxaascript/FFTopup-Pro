@@ -29,7 +29,7 @@ export default function TopUp() {
   const [selectedCat, setSelectedCat] = useState("all");
 
   const { data: prodRes } = useListProducts({ 
-    params: { categoryId: selectedCat === "all" ? undefined : selectedCat, status: 'active', limit: 100 } 
+    categoryId: selectedCat === "all" ? undefined : selectedCat, status: 'active', limit: 100 
   });
 
   const categories = catRes || [];

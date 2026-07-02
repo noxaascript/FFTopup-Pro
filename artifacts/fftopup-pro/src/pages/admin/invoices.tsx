@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 
 export default function AdminInvoices() {
-  const { data: invRes } = useListInvoices({ params: { limit: 50 } });
+  const { data: invRes } = useListInvoices({ limit: 50 });
 
   return (
     <div className="space-y-6">

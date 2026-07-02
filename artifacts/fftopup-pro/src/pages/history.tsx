@@ -9,11 +9,10 @@ import { Loader2, Receipt, ExternalLink } from "lucide-react";
 
 export default function History() {
   const [, setLocation] = useLocation();
-  const { data: txRes, isLoading: txLoading } = useGetMyTransactions({ params: { limit: 50 } });
-  const { data: invRes, isLoading: invLoading } = useGetMyInvoices({ params: { limit: 50 } });
+  const { data: txRes, isLoading: txLoading } = useGetMyTransactions({ limit: 50 });
+  const { data: invoices = [], isLoading: invLoading } = useGetMyInvoices();
 
   const transactions = txRes?.data || [];
-  const invoices = invRes?.data || [];
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -57,7 +56,7 @@ export default function History() {
                   </div>
                   <div className="flex items-center justify-between w-full sm:w-auto gap-4">
                     <div className="text-right">
-                      <div className="font-bold text-orange-400">${tx.totalAmount.toFixed(2)}</div>
+                      <div className="font-bold text-orange-400">${(tx.total ?? tx.amount).toFixed(2)}</div>
                       <Badge variant="outline" className={`mt-1 capitalize ${getStatusColor(tx.status)}`}>
                         {tx.status}
                       </Badge>
@@ -80,7 +79,7 @@ export default function History() {
           {invLoading ? (
             <div className="flex justify-center p-8"><Loader2 className="w-6 h-6 animate-spin text-orange-500" /></div>
           ) : invoices.length > 0 ? (
-            invoices.map(inv => (
+            invoices.map((inv) => (
               <Card key={inv.id} className="bg-card border-border">
                 <CardContent className="p-4 sm:p-6 flex items-center justify-between gap-4">
                   <div>

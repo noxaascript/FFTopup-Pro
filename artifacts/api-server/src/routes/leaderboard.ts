@@ -89,7 +89,7 @@ router.get("/leaderboard", optionalAuth, (req: Request, res: Response) => {
   const filtered = period === "alltime" ? allTxs : allTxs.filter((t) => new Date(t.createdAt).getTime() >= cutoff);
   const entries = buildLeaderboard(filtered, users, limit);
 
-  res.json({ success: true, data: entries });
+  res.json(entries);
 });
 
 router.get("/leaderboard/my-rank", authenticate, (req: Request, res: Response) => {

@@ -9,7 +9,7 @@ import { format } from "date-fns";
 export default function AdminPayments() {
   const [status, setStatus] = useState<string>("all");
   const { data: stats } = useGetPaymentStats();
-  const { data: paymentsRes } = useListPayments({ params: { status: status !== "all" ? status : undefined, limit: 50 } });
+  const { data: paymentsRes } = useListPayments({ status: status !== "all" ? (status as "pending" | "completed" | "failed" | "cancelled") : undefined, limit: 50 });
 
   return (
     <div className="space-y-6">
@@ -32,7 +32,7 @@ export default function AdminPayments() {
         <Card className="bg-[#1a1a24] border-white/10">
           <CardContent className="p-4">
             <div className="text-sm text-white/70">Total Volume</div>
-            <div className="text-2xl font-bold">${stats?.totalVolume?.toFixed(2) || '0.00'}</div>
+            <div className="text-2xl font-bold">${stats?.totalRevenue?.toFixed(2) || '0.00'}</div>
           </CardContent>
         </Card>
       </div>
@@ -56,11 +56,11 @@ export default function AdminPayments() {
                 <TableCell>${pay.amount.toFixed(2)}</TableCell>
                 <TableCell>{pay.methodName}</TableCell>
                 <TableCell>
-                  <Badge variant="outline" className={`capitalize ${pay.status === 'paid' ? 'text-green-400 border-green-500/30' : pay.status === 'pending' ? 'text-yellow-400 border-yellow-500/30' : 'text-red-400 border-red-500/30'}`}>
+                  <Badge variant="outline" className={`capitalize ${pay.status === 'completed' ? 'text-green-400 border-green-500/30' : pay.status === 'pending' ? 'text-yellow-400 border-yellow-500/30' : 'text-red-400 border-red-500/30'}`}>
                     {pay.status}
                   </Badge>
                 </TableCell>
-                <TableCell className="text-xs">{pay.reference || '-'}</TableCell>
+                <TableCell className="text-xs">{pay.referenceNumber || '-'}</TableCell>
                 <TableCell className="text-xs">{format(new Date(pay.createdAt), 'MMM dd, HH:mm')}</TableCell>
               </TableRow>
             ))}

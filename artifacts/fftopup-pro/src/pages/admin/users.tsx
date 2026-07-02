@@ -12,7 +12,7 @@ export default function AdminUsers() {
   const { toast } = useToast();
   const [search, setSearch] = useState("");
   
-  const { data: usersRes, refetch } = useListUsers({ params: { search, limit: 50 } });
+  const { data: usersRes, refetch } = useListUsers({ search, limit: 50 });
   const { data: stats } = useGetUserStats();
   
   const banMutation = useBanUser();

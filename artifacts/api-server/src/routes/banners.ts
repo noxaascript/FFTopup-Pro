@@ -25,7 +25,7 @@ router.get("/banners", (_req: Request, res: Response) => {
   const banners = readDb<Banner>("banners.json")
     .filter((b) => b.status === "active")
     .sort((a, b) => a.sortOrder - b.sortOrder);
-  res.json({ success: true, data: banners });
+  res.json(banners);
 });
 
 router.post("/banners", authenticate, requireAdmin, (req: Request, res: Response) => {

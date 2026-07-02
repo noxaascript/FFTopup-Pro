@@ -64,7 +64,7 @@ export default function NewsDetail() {
         )}
         <div className="flex items-center gap-2 text-sm text-muted-foreground ml-auto">
           <Eye className="w-4 h-4" />
-          {article.viewsCount} views
+          {article.views ?? 0} views
         </div>
       </div>
 

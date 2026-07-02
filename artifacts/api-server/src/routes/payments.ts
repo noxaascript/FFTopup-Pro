@@ -62,7 +62,7 @@ router.get("/payments/methods", (_req: Request, res: Response) => {
   const methods = readDb<PaymentMethod>("payment_methods.json").filter(
     (m) => m.status === "active"
   );
-  res.json({ success: true, data: methods });
+  res.json(methods);
 });
 
 router.get("/payments/stats/summary", authenticate, requireAdmin, (_req: Request, res: Response) => {
@@ -100,7 +100,7 @@ router.get("/payments", authenticate, requireAdmin, (req: Request, res: Response
   if (status) payments = payments.filter((p) => p.status === status);
   payments.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
-  res.json({ success: true, data: paginate(payments, page, limit) });
+  res.json(paginate(payments, page, limit));
 });
 
 router.get("/payments/:id", authenticate, (req: Request, res: Response) => {

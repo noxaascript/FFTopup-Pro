@@ -42,7 +42,7 @@ router.get("/products", (_req: Request, res: Response) => {
   if (status) products = products.filter((p) => p.status === status);
   else products = products.filter((p) => p.status === "active");
 
-  res.json({ success: true, data: paginate(products, page, limit) });
+  res.json(paginate(products, page, limit));
 });
 
 router.post("/products", authenticate, requireAdmin, (req: Request, res: Response) => {
@@ -78,7 +78,7 @@ router.get("/products/featured/list", (_req: Request, res: Response) => {
   const products = readDb<Product>("products.json").filter(
     (p) => (p.featured || p.popular) && p.status === "active"
   );
-  res.json({ success: true, data: products.slice(0, 8) });
+  res.json(products.slice(0, 8));
 });
 
 router.get("/products/:id", (req: Request, res: Response) => {
